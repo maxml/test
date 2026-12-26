@@ -1,0 +1,20 @@
+name: exp-forge
+on:
+  push:
+    branches: ['exp-forge/**']
+permissions:
+  statuses: write
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state=pending -f context=exp-forge/status
+      - run: sleep 90
+  second:
+    needs: first
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 90
+      - run: gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state=success -f context=exp-forge/status
